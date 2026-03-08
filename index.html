@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سيرفر نوفا سيتي روبلوكس - Roblox NovaCity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amiri', 'Cairo', serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #8A2BE2 0%, #6A1B82 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #DDA0DD;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: #DDA0DD;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #DDA0DD;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: #DDA0DD;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background: linear-gradient(135deg, #8A2BE2 0%, #6A1B82 100%);
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .mobile-menu-content.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #8A2BE2 0%, #6A1B82 50%, #2E2E2E 100%);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="80" fill="rgba(221, 160, 221, 0.1)"/><circle cx="1100" cy="500" r="120" fill="rgba(138, 43, 226, 0.1)"/><circle cx="600" cy="300" r="100" fill="rgba(221, 160, 221, 0.05)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            color: #DDA0DD;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .roblox-image {
+            margin: 30px 0;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+
+        .roblox-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .roblox-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #DDA0DD 0%, #8A2BE2 100%);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+            border: none;
+            cursor: pointer;
+            animation: slideInUp 0.8s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* About Section */
+        .about {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 60px 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .about h2 {
+            font-size: 42px;
+            color: #DDA0DD;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .about-content {
+            background: linear-gradient(135deg, #2E2E2E 0%, #3E3E3E 100%);
+            padding: 40px;
+            border-radius: 15px;
+            border-right: 5px solid #8A2BE2;
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #3E3E3E 0%, #2E2E2E 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-top: 4px solid #DDA0DD;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(138, 43, 226, 0.15);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.3);
+        }
+
+        .feature-card h3 {
+            color: #DDA0DD;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #d0d0d0;
+            font-size: 16px;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* Join Section */
+        .join-section {
+            background: linear-gradient(135deg, #8A2BE2 0%, #6A1B82 50%, #2E2E2E 100%);
+            padding: 80px 20px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .join-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><path d="M0,200 Q300,100 600,200 T1200,200" fill="none" stroke="rgba(221, 160, 221, 0.1)" stroke-width="2"/><path d="M0,250 Q300,150 600,250 T1200,250" fill="none" stroke="rgba(138, 43, 226, 0.1)" stroke-width="2"/></svg>');
+            opacity: 0.5;
+        }
+
+        .join-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .join-section h2 {
+            font-size: 48px;
+            color: #DDA0DD;
+            margin-bottom: 30px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .join-section p {
+            font-size: 20px;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .discord-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.3);
+            border: none;
+            cursor: pointer;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+
+        .discord-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.5);
+        }
+
+        .discord-icon {
+            width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.793 19.793 0 00-4.885-1.515a.074.074 0 00-.079.037c-.211.375-.445.865-.607 1.252a18.27 18.27 0 00-5.487 0c-.163-.387-.399-.877-.607-1.252a.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.042-.106c-.653-.248-1.275-.551-1.867-.906a.077.077 0 00-.009-.128c.125-.094.25-.19.371-.287a.074.074 0 00.031-.104c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 00.032-.104c-.122-.098-.246-.193-.371-.288a.077.077 0 00-.009.127c.592.355 1.214.659 1.867.907a.076.076 0 00-.041.107c.352.699.764 1.365 1.226 1.994a.078.078 0 00.084.028 19.869 19.869 0 006.002-3.03.077.077 0 00.032-.056c.5-4.506-.838-8.962-3.368-12.66a.06.06 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-.97-2.157-2.156 0-1.186.96-2.157 2.157-2.157 1.197 0 2.157.972 2.157 2.157 0 1.186-.96 2.156-2.157 2.156zm7.975 0c-1.183 0-2.157-.97-2.157-2.156 0-1.186.96-2.157 2.157-2.157 1.197 0 2.157.972 2.157 2.157 0 1.186-.96 2.156-2.157 2.156z"/></svg>') center/contain no-repeat;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2E2E2E 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid #8A2BE2;
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: #b0b0b0;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #DDA0DD;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #8A2BE2;
+        }
+
+        .footer-copyright {
+            color: #808080;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: none;
+                gap: 15px;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .about h2 {
+                font-size: 32px;
+            }
+
+            .join-section h2 {
+                font-size: 32px;
+            }
+
+            .about-content {
+                padding: 20px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+
+            footer .footer-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .cta-button,
+            .discord-button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .about h2 {
+                font-size: 24px;
+            }
+
+            .join-section h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-animate.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">✨ سيرفر رول بلاي روبلوكس</div>
+            <button class="mobile-menu" id="mobileMenuBtn">☰</button>
+            <nav id="navMenu">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">عن السيرفر</a>
+                <a href="#join">انضم الآن</a>
+            </nav>
+        </div>
+        <div class="mobile-menu-content" id="mobileMenuContent">
+            <a href="#home">الرئيسية</a>
+            <a href="#about">عن السيرفر</a>
+            <a href="#join">انضم الآن</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>🎮 مرحباً بك في عالم نوفا سيتي</h1>
+            <p>انضم إلى مجتمعنا الرائع للعب رول بلاي في روبلوكس! بقياده الاونر عمر والاداره.</p>
+            <div class="roblox-image">
+                <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-width: 500px;">
+                    <rect width="800" height="400" fill="url(#gradRoblox)"/>
+                    <defs>
+                        <linearGradient id="gradRoblox" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8A2BE2;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#6A1B82;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Simple Roblox-style characters -->
+                    <rect x="100" y="150" width="80" height="120" fill="#FF6B6B" rx="5"/>
+                    <circle cx="140" cy="130" r="25" fill="#FFD93D"/>
+                    <rect x="120" y="100" width="40" height="30" fill="#4A90E2" rx="3"/>
+                    
+                    <rect x="350" y="180" width="80" height="100" fill="#6BCB77" rx="5"/>
+                    <circle cx="390" cy="160" r="25" fill="#FFD93D"/>
+                    <rect x="370" y="130" width="40" height="30" fill="#FF006E" rx="3"/>
+                    
+                    <rect x="580" y="150" width="80" height="120" fill="#4D96FF" rx="5"/>
+                    <circle cx="620" cy="130" r="25" fill="#FFD93D"/>
+                    <rect x="600" y="100" width="40" height="30" fill="#9D4EDD" rx="3"/>
+                    
+                    <!-- Decorative stars -->
+                    <text x="50" y="80" font-size="30">⭐</text>
+                    <text x="700" y="100" font-size="35">✨</text>
+                    <text x="650" y="320" font-size="28">🎮</text>
+                </svg>
+            </div>
+            <a href="https://discord.gg/YGqswUhrYT" target="_blank" class="cta-button">انضم الآن للسيرفر</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>💜 عن السيرفر</h2>
+        <div class="about-content">
+            <p>🌟 سيرفر رول بلاي روبلوكس هو مجتمع مخصص لعشاق اللعب التخيلي والمغامرات في عالم روبلوكس الساحر.</p>
+            <p>نناقش الألعاب، نصمم قصصًا مشوقة، ونلعب معًا في عالم روبلوكس السحري. هنا يمكنك تطوير شخصياتك والعيش مغامرات لا تُنسى مع لاعبين آخرين متحمسين مثلك.</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon">💬</div>
+                <h3>مناقشات يومية</h3>
+                <p>نقاشات حية ومشوقة حول آخر الألعاب والتحديثات في روبلوكس</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon">🎪</div>
+                <h3>أحداث خاصة</h3>
+                <p>مسابقات وفعاليات أسبوعية وحفلات مشتركة في الألعاب</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon">🤝</div>
+                <h3>مساعدة للمبتدئين</h3>
+                <p>فريق داعم يساعد اللاعبين الجدد على بدء مغامرتهم</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon">🎭</div>
+                <h3>قصص مبتكرة</h3>
+                <p>إنشاء سرديات فريدة وتجارب رول بلاي لا تُنسى</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon">🏆</div>
+                <h3>مستويات وأدوار</h3>
+                <p>نظام متقدم للرتب والأدوار داخل المجتمع</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon">🌍</div>
+                <h3>مجتمع عالمي</h3>
+                <p>انضم لآلاف اللاعبين من جميع أنحاء العالم</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join-section" id="join">
+        <div class="join-content">
+            <h2>🚀 انضم إلينا الآن!</h2>
+            <p>لا تنتظر! انضم إلينا الآن وابدأ مغامرتك في عالم الرول بلاي الساحر. جميع الأعمار مرحب بهم!</p>
+            <a href="https://discord.gg/YGqswUhrYT" target="_blank" class="discord-button">
+                <span class="discord-icon"></span>
+                انضم على ديسكورد
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#about">عن السيرفر</a>
+            <a href="#join">انضم الآن</a>
+        </div>
+        <p>🎮 سيرفر رول بلاي روبلوكس - مجتمعك الأول للعب التخيلي</p>
+        <p class="footer-copyright">جميع الحقوق محفوظة لسيرفر رول بلاي روبلوكس © 2024-2026</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const mobileMenuContent = document.getElementById('mobileMenuContent');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuContent.classList.toggle('active');
+        });
+
+        // Close mobile menu when link is clicked
+        document.querySelectorAll('nav a, .mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuContent.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active class to nav links based on scroll position
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
